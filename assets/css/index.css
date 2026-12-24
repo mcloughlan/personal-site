@@ -2,7 +2,7 @@
     --company-logo-img-height: 42px;
 }
 
-.vspace { height: 9rem; }
+.vspace { height: clamp(2rem, 26vw, 24rem); }
 
 h1,
 h2 {
@@ -176,7 +176,7 @@ li.stackoverflow::before {
     background-image: url("/assets/images/icons/stackoverflow.svg");
 }
 
-/* Faded photo pinned to the top of the page */
+/* Full-opacity photo pinned to the top of the page, fading softly into the background */
 body::before {
     content: "";
     position: absolute;
@@ -185,8 +185,35 @@ body::before {
     z-index: -1;
     width: 100%;
     height: min(100vh, 66.7vw);
-    background: var(--swag, url("/assets/images/me/rocket.webp")) center 55% / cover no-repeat;
+    background: var(--swag, url("/assets/images/me/rocket-low.webp")) center 55% / cover no-repeat;
     transition: background-image 0.6s;
-    opacity: 0.28;
-    mask-image: linear-gradient(to top, transparent, #000 50%);
+    mask-image: linear-gradient(to top, transparent 8%, rgba(0, 0, 0, 0.28) 26%, rgba(0, 0, 0, 0.75) 44%, #000 58%);
+}
+
+/* Rocket nosecone cutout layered above the ASCII title */
+body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: min(100vh, 66.7vw);
+    background: url("/assets/images/me/rocket-cutout.webp") center 55% / cover no-repeat;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, #000 39%, transparent 42%);
+}
+
+.ascii-title pre {
+    color: #ffffff;
+    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.45);
+}
+
+#projects {
+    position: relative;
+    z-index: 3;
+}
+
+#projects .tagline {
+    margin-top: 0;
 }
