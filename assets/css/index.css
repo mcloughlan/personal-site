@@ -2,6 +2,8 @@
     --company-logo-img-height: 42px;
 }
 
+.vspace { height: 9rem; }
+
 h1,
 h2 {
     text-transform: uppercase;
@@ -172,4 +174,19 @@ li.algo::before {
 
 li.stackoverflow::before {
     background-image: url("/assets/images/icons/stackoverflow.svg");
+}
+
+/* Faded photo pinned to the top of the page */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: min(100vh, 66.7vw);
+    background: var(--swag, url("/assets/images/me/rocket.webp")) center 55% / cover no-repeat;
+    transition: background-image 0.6s;
+    opacity: 0.28;
+    mask-image: linear-gradient(to top, transparent, #000 50%);
 }

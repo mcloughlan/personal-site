@@ -15,6 +15,13 @@
         {% block content %}{% endblock %}
     </main>
     {% include "../components/footer.njk" %}
+    <script>
+        addEventListener("load", () => {
+            const img = new Image();
+            img.onload = () => document.body.style.setProperty("--swag", `url(${img.src})`);
+            img.src = "/assets/images/me/rocket-hd.webp";
+        });
+    </script>
 </body>
 
 </html>
